@@ -1,0 +1,16 @@
+# Render deployment blueprint
+# See: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: contact-book-task3
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        sync: false  # You'll set this manually in the Render dashboard
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
