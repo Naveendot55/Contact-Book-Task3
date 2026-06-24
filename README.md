@@ -1,255 +1,97 @@
-# 📇 Cardfile — Contact Book
+# 📇 Contact Book — Task 3 (Database Integration)
 
-> A full-stack contact management app built with **Node.js**, **Express**, and **MongoDB** (Mongoose).  
-> Create, search, edit, and delete contacts through a beautiful card-based UI — all backed by a REST API with schema-level validation.
+A full-stack contact book built with **Node.js, Express, and MongoDB (Mongoose)**. It covers schema design, full CRUD (Create, Read, Update, Delete) over a REST API, and a real frontend to use it — not just bare endpoints.
 
-![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-8.x-47A248?logo=mongodb&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
+## 🔗 Live Demo
 
----
+| Link | What it is |
+|---|---|
+| **https://contact-book-task3.onrender.com** | **Full app** — frontend + backend API + database, all working together |
+| https://naveendot55.github.io/Contact-Book-Task3/ | Static frontend only (UI preview) |
+
+> **Heads up:** GitHub Pages only serves static files — it can't run the Express server or talk to MongoDB. The Pages link is fine for a quick look at the UI, but Create/Update/Delete actions won't work there unless the frontend is pointed at the Render API. **For a fully working demo, use the Render link.**
 
 ## ✨ Features
 
-| Feature | Description |
+- Add, view, search, edit, and delete contacts
+- Mark contacts as favorites
+- Jump to a contact by first letter with the A–Z rail
+- Server-side validation (required fields, unique email, phone format) enforced at the schema level
+- Clean REST API that maps directly to standard HTTP verbs
+
+## 🛠️ Tech stack
+
+| Layer | Technology |
 |---|---|
-| 📋 **Full CRUD** | Create, read, update, and delete contacts via REST API |
-| 🔍 **Live Search** | Filter contacts by name, email, or phone in real time |
-| 🔤 **A–Z Alphabet Rail** | Jump to contacts by letter — like tabs on a card catalog |
-| ⭐ **Favorites** | Star contacts to pin them to the top of the list |
-| ✅ **Schema Validation** | Required fields, unique email, regex patterns, and length limits enforced at the database layer |
-| 🎨 **Modern UI** | Responsive card-based layout with Google Fonts (Inter, Fraunces, IBM Plex Mono) |
-| 🔔 **Toast Notifications** | User-friendly success/error feedback on every action |
-| 🛡️ **Error Handling** | Centralized error middleware with clear, consistent JSON responses |
-| 🌱 **Seed Script** | Populate the database with 5 sample contacts in one command |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+| Frontend | HTML, CSS, vanilla JavaScript |
+| Deployment | Render (app) |
 
----
-
-## 📁 Project Structure
+## 📁 Project structure
 
 ```
 contact-book/
 ├── server.js                  # Express app entry point
-├── seed.js                    # Inserts sample contacts into the DB
-├── .env.example               # Environment variable template
-├── package.json
-│
+├── seed.js                    # Optional: inserts sample contacts
 ├── config/
-│   └── db.js                  # MongoDB connection handler
-│
+│   └── db.js                  # MongoDB connection
 ├── models/
-│   └── Contact.js             # Mongoose schema with validation rules
-│
+│   └── Contact.js             # Mongoose schema
 ├── controllers/
-│   └── contactController.js   # CRUD business logic
-│
+│   └── contactController.js   # CRUD logic
 ├── routes/
-│   └── contactRoutes.js       # /api/contacts route definitions
-│
+│   └── contactRoutes.js       # /api/contacts routes
 ├── middleware/
-│   └── errorHandler.js        # 404 catch-all & centralized error handler
-│
-└── public/                    # Frontend (served as static files)
+│   └── errorHandler.js        # 404 + centralized error handling
+└── public/                    # Frontend (served statically by Express)
     ├── index.html
     ├── css/style.css
     └── js/app.js
 ```
 
----
+## 🚀 Getting started locally
 
-## 🛠️ Prerequisites
+### Prerequisites
+- [Node.js](https://nodejs.org) v18+
+- A MongoDB database — [local install](https://www.mongodb.com/try/download/community) or a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster
 
-Before you begin, make sure you have:
-
-- **[Node.js](https://nodejs.org/)** v18 or later
-- **MongoDB** — choose one:
-  - 🖥️ [MongoDB Community Server](https://www.mongodb.com/try/download/community) running locally on `127.0.0.1:27017`
-  - ☁️ A free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster (no local install needed)
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the repository
+### Setup
 
 ```bash
-git clone https://github.com/<your-username>/contact-book.git
-cd contact-book
-```
-
-### 2. Install dependencies
-
-```bash
+git clone https://github.com/naveendot55/Contact-Book-Task3.git
+cd Contact-Book-Task3
 npm install
-```
-
-### 3. Configure environment variables
-
-```bash
-cp .env.example .env
-```
-
-Open `.env` and set your values:
-
-```env
-# For local MongoDB (default — works out of the box):
-MONGO_URI=mongodb://127.0.0.1:27017/cardfile
-
-# For MongoDB Atlas, replace with your connection string:
-# MONGO_URI=mongodb+srv://<user>:<password>@cluster0.mongodb.net/cardfile
-
-PORT=5000
-```
-
-### 4. Seed sample data *(optional)*
-
-```bash
-npm run seed
-```
-
-This inserts 5 sample contacts so the app isn't empty on first run.
-
-### 5. Start the server
-
-```bash
+cp .env.example .env   # then fill in your MONGO_URI
+npm run seed            # optional: adds sample contacts
 npm start
 ```
 
-You'll see:
+Open **http://localhost:5000** in your browser.
 
-```
-Server running -> http://localhost:5000
-MongoDB connected -> 127.0.0.1/cardfile
-```
+## 📡 API reference
 
-### 6. Open in your browser
-
-Navigate to **[http://localhost:5000](http://localhost:5000)** 🎉
-
-> **💡 Tip:** For development with auto-restart on file changes, use:
-> ```bash
-> npm run dev
-> ```
-
----
-
-## 📖 How to Use
-
-| Action | How |
-|---|---|
-| **Create** | Click **"+ New contact"** and fill in the form |
-| **Search** | Type in the search bar to filter by name, email, or phone |
-| **Browse** | Use the **A–Z rail** on the left to jump to a letter |
-| **Edit** | Click **"Edit"** on any contact card |
-| **Delete** | Click **"Delete"** on a card and confirm |
-| **Favorite** | Click the **⭐ star** to pin/unpin a contact to the top |
-
----
-
-## 📡 API Reference
-
-Base URL: `http://localhost:5000/api`
-
-All responses follow the shape: `{ success: boolean, data | message }`
-
-| Method | Endpoint | Description |
+| Method | Route | Description |
 |---|---|---|
-| `GET` | `/api/contacts` | List all contacts. Optional `?search=` query param |
-| `GET` | `/api/contacts/:id` | Get a single contact by ID |
-| `POST` | `/api/contacts` | Create a new contact |
-| `PUT` | `/api/contacts/:id` | Update an existing contact |
-| `DELETE` | `/api/contacts/:id` | Delete a contact |
+| GET | `/api/contacts` | List contacts (`?search=` optional) |
+| GET | `/api/contacts/:id` | Get one contact |
+| POST | `/api/contacts` | Create a contact |
+| PUT | `/api/contacts/:id` | Update a contact |
+| DELETE | `/api/contacts/:id` | Delete a contact |
 
-### Example — Create a contact
+All responses are JSON in the shape `{ success, data | message }`.
 
-```bash
-curl -X POST http://localhost:5000/api/contacts \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Ava Patel",
-    "email": "ava@example.com",
-    "phone": "+1 415-555-0148",
-    "address": "120 Market St, San Francisco, CA",
-    "notes": "Met at the dev conference",
-    "favorite": true
-  }'
-```
+## 🗺️ Roadmap / ideas
 
-### Example — Search contacts
-
-```bash
-curl "http://localhost:5000/api/contacts?search=ava"
-```
-
----
-
-## 🗃️ Data Model
-
-The `Contact` schema (`models/Contact.js`) enforces validation at the database level:
-
-| Field | Type | Rules |
-|---|---|---|
-| `name` | String | **Required**, 2–80 characters |
-| `email` | String | **Required**, **unique**, valid email format |
-| `phone` | String | **Required**, valid phone format (7–20 chars) |
-| `address` | String | Optional, max 200 characters |
-| `notes` | String | Optional, max 500 characters |
-| `favorite` | Boolean | Defaults to `false` |
-| `createdAt` | Date | Auto-generated by Mongoose |
-| `updatedAt` | Date | Auto-generated by Mongoose |
-
----
-
-## 🧰 Available Scripts
-
-| Script | Command | Description |
-|---|---|---|
-| **Start** | `npm start` | Run the server with Node.js |
-| **Dev** | `npm run dev` | Run with nodemon (auto-restart on changes) |
-| **Seed** | `npm run seed` | Populate DB with 5 sample contacts |
-
----
-
-## 🏗️ Built With
-
-- **[Node.js](https://nodejs.org/)** — JavaScript runtime
-- **[Express](https://expressjs.com/)** — Web framework for Node.js
-- **[MongoDB](https://www.mongodb.com/)** — NoSQL document database
-- **[Mongoose](https://mongoosejs.com/)** — MongoDB ODM with schema validation
-- **Vanilla HTML/CSS/JS** — Lightweight frontend, no framework overhead
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how:
-
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feature/my-feature`
-3. **Commit** your changes: `git commit -m "Add my feature"`
-4. **Push** to the branch: `git push origin feature/my-feature`
-5. **Open** a Pull Request
-
----
-
-## 💡 Ideas for Extension
-
-- 📄 Add **pagination** for large contact lists
-- 🏷️ Add **tags/groups** with many-to-many relationships
-- 🔐 Add **authentication** so each user sees only their own contacts
-- 🩹 Switch `PUT` to `PATCH` for **partial updates**
-- 📤 **Import/export** contacts as CSV or vCard
-- 🌙 Add a **dark mode** toggle
-
----
+- [ ] Pagination for large contact lists
+- [ ] Tags/groups (many-to-many relationship)
+- [ ] User authentication so each user has their own contact list
+- [ ] Switch `PUT` to `PATCH` for partial updates
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+MIT
 
 ---
 
-<p align="center">
-  Made with ❤️ using Node.js, Express & MongoDB
-</p>
+Built as part of the DecodeLabs Industrial Training Kit — Project 3: Database Integration.
