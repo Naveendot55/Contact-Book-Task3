@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardfile — your contact book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Alphabet rail: signature element, like tabs on a card-catalog drawer -->
+    <nav class="rail" aria-label="Jump to letter">
+      <div class="rail__label">Cardfile</div>
+      <div class="rail__letters" id="railLetters"></div>
+    </nav>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar__heading">
+          <p class="eyebrow">Your contact book</p>
+          <h1>Cardfile</h1>
+        </div>
+
+        <div class="topbar__controls">
+          <div class="search">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <line x1="13.2" y1="13.2" x2="18" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search by name, email, or phone"
+              aria-label="Search contacts"
+            />
+          </div>
+          <button class="btn btn--primary" id="newContactBtn" type="button">
+            <span aria-hidden="true">+</span> New contact
+          </button>
+        </div>
+      </header>
+
+      <p class="status-line" id="statusLine" role="status" aria-live="polite"></p>
+
+      <main class="cards" id="cardsContainer" aria-live="polite">
+        <!-- contact cards render here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <!-- Add / edit card modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <form id="contactForm" novalidate>
+        <div class="modal__tab" id="modalTab">A</div>
+        <h2 id="modalTitle">New contact</h2>
+
+        <input type="hidden" id="contactId" />
+
+        <label class="field">
+          <span>Full name</span>
+          <input type="text" id="fieldName" name="name" placeholder="Ava Patel" required />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="fieldEmail" name="email" placeholder="ava@example.com" required />
+          </label>
+          <label class="field">
+            <span>Phone</span>
+            <input type="tel" id="fieldPhone" name="phone" placeholder="+1 415-555-0148" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Address</span>
+          <input type="text" id="fieldAddress" name="address" placeholder="120 Market St, San Francisco, CA" />
+        </label>
+
+        <label class="field">
+          <span>Notes</span>
+          <textarea id="fieldNotes" name="notes" rows="3" placeholder="How do you know them?"></textarea>
+        </label>
+
+        <label class="field field--checkbox">
+          <input type="checkbox" id="fieldFavorite" name="favorite" />
+          <span>Mark as favorite</span>
+        </label>
+
+        <p class="field-error" id="formError" role="alert"></p>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="saveBtn">Save contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirmation -->
+  <div class="modal-overlay" id="confirmOverlay">
+    <div class="modal modal--small" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">Remove this contact?</h2>
+      <p id="confirmBody">This card will be deleted from your file for good.</p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="confirmCancelBtn">Keep it</button>
+        <button type="button" class="btn btn--danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
