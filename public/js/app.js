@@ -1,5 +1,9 @@
 (() => {
-  const API_BASE = '/api/contacts';
+  // When hosted on GitHub Pages, talk to the Render backend; locally, use relative path.
+  const RENDER_BACKEND = 'https://contact-book-task3.onrender.com';
+  const API_BASE = window.location.hostname.includes('github.io')
+    ? `${RENDER_BACKEND}/api/contacts`
+    : '/api/contacts';
   const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
   /** @type {Array<object>} the full contact list as last fetched from the server */
